@@ -1,0 +1,77 @@
+﻿@model B_U2_S1_G5_PROJECT.Models.Entities.Dto.VerbaleCreateViewModel
+
+@* @{
+    ViewData["Title"] = "Crea Verbale";
+} *@
+
+<h2>Crea Verbale</h2>
+
+<form asp-action="CreateSave" method="post">
+
+    <div class="mb-3">
+        <label asp-for="DataViolazione" class="form-label"></label>
+        <input asp-for="DataViolazione" type="date" class="form-control" />
+        <span asp-validation-for="DataViolazione" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DataTrascrizione" class="form-label"></label>
+        <input asp-for="DataTrascrizione" type="date" class="form-control" />
+        <span asp-validation-for="DataTrascrizione" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="IndirizzoViolazione" class="form-label"></label>
+        <input asp-for="IndirizzoViolazione" class="form-control" />
+        <span asp-validation-for="IndirizzoViolazione" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NominativoAgente" class="form-label"></label>
+        <input asp-for="NominativoAgente" class="form-control" />
+        <span asp-validation-for="NominativoAgente" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Importo" class="form-label"></label>
+        <input asp-for="Importo"
+               type="number"
+               step="0.01"
+               min="0"
+               class="form-control" />
+        <span asp-validation-for="Importo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DecurtamentoPunti" class="form-label"></label>
+        <input asp-for="DecurtamentoPunti" class="form-control" />
+        <span asp-validation-for="DecurtamentoPunti" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AnagraficaId" class="form-label">Trasgressore</label>
+        <select asp-for="AnagraficaId" class="form-select" asp-items="ViewBag.Anagrafiche">
+            <option value="">-- Seleziona Persona --</option>
+        </select>
+        <span asp-validation-for="AnagraficaId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TipoViolazioneId" class="form-label">Tipo Violazione</label>
+        <select asp-for="TipoViolazioneId" class="form-select" asp-items="ViewBag.TipoViolazioni">
+            <option value="">-- Seleziona Violazione --</option>
+        </select>
+        <span asp-validation-for="TipoViolazioneId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Salva Verbale
+    </button>
+
+    <a asp-action="ListaVerbali" class="btn btn-secondary">
+        Annulla
+    </a>
+
+</form>
+
+

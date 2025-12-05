@@ -1,0 +1,18 @@
+﻿@model B_U2_S1_G5_PROJECT.Models.Entities.Dto.TipoViolazioneCreateViewModel
+
+@{
+    ViewData["Title"] = "Crea TipoViolazione";
+}
+
+<h2>Crea Tipo Violazione</h2>
+
+<form asp-action="CreateSave" method="post">
+    <div class="form-group mb-3">
+        <label asp-for="Descrizione" class="form-label"></label>
+        <input asp-for="Descrizione" class="form-control" />
+        <span asp-validation-for="Descrizione" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary" onclick="return confirm('Conferma Salvataggio?');">Salva</button>
+</form>
+

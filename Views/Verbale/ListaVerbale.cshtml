@@ -1,0 +1,48 @@
+﻿@model List<VerbaleViewModel>
+
+@{
+    ViewData["Title"] = "Lista Verbali";
+}
+
+<h2>Lista Verbali</h2>
+
+<a asp-action="CreateVerbale" class="btn btn-success mb-3">Crea Nuovo Verbale</a>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Data Violazione</th>
+            <th>Data Trascrizione</th>
+            <th>Indirizzo</th>
+            <th>Agente</th>
+            <th>Importo (€)</th>
+            <th>Decurtamento Punti</th>
+            <th>Trasgressore</th>
+            <th>Tipo Violazione</th>
+            <th>Azioni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.DataViolazione.ToString("dd/MM/yyyy")</td>
+                <td>@v.DataTrascrizione.ToString("dd/MM/yyyy")</td>
+                <td>@v.IndirizzoViolazione</td>
+                <td>@v.NominativoAgente</td>
+                <td>@v.Importo.ToString("F2")</td>
+                <td>@v.DecurtamentoPunti</td>
+                <td>@v.NomeCompleto</td>
+                <td>@v.DescrizioneViolazione</td>
+                <td>
+                @*     <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-sm btn-warning me-1">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@v.Id" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Sei sicuro di voler eliminare questo verbale?');">
+                            Delete
+                        </button>
+                    </form> *@
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
