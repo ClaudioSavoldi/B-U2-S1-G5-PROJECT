@@ -1,0 +1,28 @@
+﻿@model List<B_U2_S1_G5_PROJECT.Models.Entities.Dto.ReportTrasgressoreViewModel>
+
+@{
+    ViewData["Title"] = "Totale Verbali per Trasgressore";
+}
+
+<h2>Totale Verbali per Trasgressore</h2>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Trasgressore</th>
+            <th>Numero di Verbali</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.NomeCompleto</td>
+                <td>@item.TotaleVerbali</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-action="Index" class="btn btn-secondary">
+    Annulla
+</a>

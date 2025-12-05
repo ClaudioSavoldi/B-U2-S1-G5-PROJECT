@@ -3,6 +3,32 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    @{
+        ViewData["Title"] = "Report Verbali";
+    }
+
+    <h2>Report Verbali</h2>
+
+    <ul class="list-group">
+        <li class="list-group-item">
+            <a asp-controller="Home" asp-action="TotaleVerbaliPerTrasgressore">
+                Totale dei verbali trascritti per trasgressore
+            </a>
+        </li>
+        <li class="list-group-item">
+            <a asp-controller="Home" asp-action="TotalePuntiPerTrasgressore">
+                Totale dei punti decurtati per trasgressore
+            </a>
+        </li>
+        <li class="list-group-item">
+            <a asp-controller="Home" asp-action="ViolazioniOltre10Punti">
+                Violazioni con più di 10 punti decurtati
+            </a>
+        </li>
+        <li class="list-group-item">
+            <a asp-controller="Home" asp-action="ViolazioniImportoMaggiore400">
+                Violazioni con importo maggiore di 400 €
+            </a>
+        </li>
+    </ul>
 </div>

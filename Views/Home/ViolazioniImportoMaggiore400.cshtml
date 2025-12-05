@@ -1,0 +1,34 @@
+﻿@model List<B_U2_S1_G5_PROJECT.Models.Entities.Dto.ReportViolazioniImportoViewModel>
+
+@{
+    ViewData["Title"] = "Violazioni Importo > 400€";
+}
+
+<h2>Violazioni con importo maggiore di 400 €</h2>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Cognome</th>
+            <th>Nome</th>
+            <th>Data Violazione</th>
+            <th>Importo (€)</th>
+            <th>Decurtamento Punti</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.Cognome</td>
+                <td>@v.Nome</td>
+                <td>@v.DataViolazione.ToString("dd/MM/yyyy")</td>
+                <td>@v.Importo.ToString("F2")</td>
+                <td>@v.DecurtamentoPunti</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-action="Index" class="btn btn-secondary">
+    Annulla
+</a>
